@@ -60,6 +60,9 @@ var DATA=[
  [['📚','<b>אֶפְרַת</b> (פְּרָטָנִי)']],
  [['😃🏡','<b>שַׁבָּת</b>']]
 ];
+var VAC=[3,4,5,6,7,8].map(function(n){return [['🕎☺️','חוֹפֶשׁ חֲנֻכָּה'],['🕯️',n+' נֵרוֹת']]});
+VAC.push(DATA[6]);
+var TWO={'😃🏡':1,'🕎☺️':1};
 var COL={past:'#959595',today:'#40afff',future:'#b8e1ff'};
 var TXT={past:'#959595',today:'#40afff',future:'#b8e1ff'},SEL={past:'#fff',today:'#fff',future:'#1e2a3a'};
 function ctx(){
@@ -68,7 +71,7 @@ function ctx(){
   var sun=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate()-ref.getDay());
   var w=Math.round((sun-new Date(2026,10,29))/604800000);
   var t=late?-1:d;
-  return{today:t,inbal:w>=0&&w%2===0,key:sun.getTime()+'-'+t};
+  return{vac:sun.getFullYear()===2026&&sun.getMonth()===11&&sun.getDate()===6,today:t,inbal:w>=0&&w%2===0,key:sun.getTime()+'-'+t};
 }
 function st(i,t){return t<0||i>t?'future':(i<t?'past':'today')}
 var C=ctx(),last=C.key,sel=C.today<0?0:C.today,done={};
@@ -83,10 +86,10 @@ function render(){
   $('dn').textContent='יוֹם '+NAMES[sel];
   var tg=$('tg');tg.hidden=C.today<0;tg.className='tag'+(sel===C.today?' on':'');
   var l='';
-  DATA[sel].forEach(function(it,j){
+  (C.vac?VAC:DATA)[sel].forEach(function(it,j){
     if(it[2]&&!C.inbal)return;
     var k=sel+'-'+j;
-    l+='<div class="it'+(done[k]?' done':'')+'" data-k="'+k+'"><div class="big'+(it[0].length>5?' two':'')+'">'+it[0]+'</div><div class="tx">'+it[1]+(done[k]?' ✅':'')+'</div></div>';
+    l+='<div class="it'+(done[k]?' done':'')+'" data-k="'+k+'"><div class="big'+(TWO[it[0]]?' two':'')+'">'+it[0]+'</div><div class="tx">'+it[1]+(done[k]?' ✅':'')+'</div></div>';
   });
   $('list').innerHTML=l;
 }
