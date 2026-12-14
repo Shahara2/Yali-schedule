@@ -69,7 +69,7 @@ function ctx(){
   var n=new Date(),d=n.getDay(),late=d===6&&n.getHours()*60+n.getMinutes()>=1110;
   var ref=late?new Date(n.getFullYear(),n.getMonth(),n.getDate()+1):n;
   var sun=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate()-ref.getDay());
-  var w=Math.round((sun-new Date(2026,10,29))/604800000);
+  var w=Math.round((sun-new Date(2026,11,20))/604800000);
   var t=late?-1:d;
   return{vac:sun.getFullYear()===2026&&sun.getMonth()===11&&sun.getDate()===6,today:t,inbal:w>=0&&w%2===0,key:sun.getTime()+'-'+t};
 }
